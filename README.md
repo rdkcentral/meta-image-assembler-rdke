@@ -16,8 +16,10 @@ expiry and matching public keys. The key must be unencrypted. A partial pair
 fails the package build.
 
 When neither file exists, the default `SOFTMIC_GENERATE_CERTIFICATE = "1"`
-generates a self-signed development certificate valid for 3650 days, with SANs
-for `localhost`, `127.0.0.1`, and `::1`. To require externally supplied credentials,
+generates a self-signed non-CA development server certificate valid for 3650 days,
+with SANs for `localhost`, `127.0.0.1`, and `::1`. It sets critical `CA:FALSE`
+and key usage limited to digital signatures and key encipherment, without
+certificate-signing authority. To require externally supplied credentials,
 set the following in the distro or build configuration:
 
 ```bitbake

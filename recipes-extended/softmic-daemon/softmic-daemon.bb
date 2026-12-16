@@ -52,7 +52,8 @@ do_install:append() {
 				-keyout "$softmic_key" -out "$softmic_cert" \
 				-subj "/CN=localhost" \
 				-addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:::1" \
-				-addext "basicConstraints=critical,CA:TRUE" \
+				-addext "basicConstraints=critical,CA:FALSE" \
+				-addext "keyUsage=critical,digitalSignature,keyEncipherment" \
 				-addext "extendedKeyUsage=serverAuth"
 		) || bbfatal "Failed to generate the softmic TLS identity"
 	fi
