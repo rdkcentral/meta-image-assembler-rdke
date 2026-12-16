@@ -5,7 +5,7 @@ LICENSE = "CLOSED"
 SRC_URI = "${CMF_GITHUB_ROOT}/feature-test-tools;${CMF_GITHUB_SRC_URI_SUFFIX} \
 		   file://softmic-openssl.cnf \
 		   "
-SRCREV = "886a98e02c87f8619862f2ab95ed21e7e10eda9d"
+SRCREV = "c11e4d3732deb83dc548c75d7fe88817932c6125"
 PV = "0.1.0"
 PR = "r0"
 
