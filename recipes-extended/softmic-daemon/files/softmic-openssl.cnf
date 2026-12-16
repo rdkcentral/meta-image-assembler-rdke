@@ -1,0 +1,5 @@
+[req]
+distinguished_name = softmic_dn
+
+[softmic_dn]
+CN = localhost

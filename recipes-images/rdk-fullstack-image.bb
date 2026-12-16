@@ -7,6 +7,7 @@ DEPENDS += "nss-native"
 IMAGE_INSTALL = " \
                  packagegroup-vendor-layer \
                  packagegroup-middleware-layer \
+                 softmic-daemon \
                  "
 
 inherit core-image custom-rootfs-creation extrausers
@@ -19,4 +20,3 @@ create_init_link() {
 }
 
 ROOTFS_POSTPROCESS_COMMAND:append = " create_init_link;"
-
