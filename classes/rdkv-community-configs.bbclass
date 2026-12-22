@@ -83,3 +83,22 @@ remove_pidfile_from_parodus_service() {
         sed -i '/^PIDFile=\/run\/parodus\.pid$/d' "${IMAGE_ROOTFS}/lib/systemd/system/parodus.service"
     fi
 }
+
+# RDKMVE-3825: appmanager configuration to support app hibernation
+# Set a valid path to enable hibernation and use that path for dumps.
+RDKAPPMANAGER_HIBERNATE_FLASH_STORAGE_PATH ?= ""
+
+ROOTFS_POSTPROCESS_COMMAND:append = " install_rdkappmanagers_config;"
+install_rdkappmanagers_config() {
+    config_file="${IMAGE_ROOTFS}/etc/rdk/rdkappmanagers.json"
+    hibernate_enable=false
+    if [ -n "${RDKAPPMANAGER_HIBERNATE_FLASH_STORAGE_PATH}" ]; then
+        hibernate_enable=true
+    fi
+    install -d "${IMAGE_ROOTFS}/etc/rdk"
+    printf '{"apps":{"hibernate":{"enable":%s,"defaultCompression":"lz4","flashStoragePath":"%s"}}}\n' \
+        "$hibernate_enable" \
+        "${RDKAPPMANAGER_HIBERNATE_FLASH_STORAGE_PATH}" > "${config_file}"
+    chmod 0644 "${config_file}"
+    bbnote "Installed rdkappmanagers.json with hibernate: $hibernate_enable and flashStoragePath: ${RDKAPPMANAGER_HIBERNATE_FLASH_STORAGE_PATH}"
+}
